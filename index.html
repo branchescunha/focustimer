@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FocusTimer — cronômetro moderno e personalizável para estudos."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>FocusTimer</title>
+  </head>
+
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <div>
+          <div class="brand">
+            <div class="logo">⏱</div>
+            <h2>Focus<span>Timer</span></h2>
+            <p>Study Timer</p>
+          </div>
+
+          <nav class="menu">
+            <button class="menu-item active" data-page="timer">⏱ Timer</button>
+            <button class="menu-item" data-page="stats">📊 Estatísticas</button>
+            <button class="menu-item" data-page="history">🧾 Histórico</button>
+            <button class="menu-item" data-page="settings">
+              ⚙️ Configurações
+            </button>
+          </nav>
+        </div>
+
+        <div class="quote-box">
+          <strong>“</strong>
+          <p>Foco hoje, conquista amanhã.</p>
+        </div>
+      </aside>
+
+      <section class="content">
+        <header class="header">
+          <div>
+            <h1>Focus<span>Timer</span></h1>
+            <p>Seu tempo, seu foco, seus resultados.</p>
+          </div>
+
+          <div class="header-actions">
+            <button
+              class="icon-button notification-button"
+              title="Notificações"
+            >
+              🔕
+            </button>
+            <button class="icon-button theme-button" title="Alterar tema">
+              🌙
+            </button>
+          </div>
+        </header>
+
+        <section class="page active-page" id="timer-page">
+          <section class="mode-tabs">
+            <button class="mode-button active" data-mode="focus">
+              🎯 Foco
+            </button>
+            <button class="mode-button" data-mode="shortBreak">
+              ☕ Pausa curta
+            </button>
+            <button class="mode-button" data-mode="longBreak">
+              🧘 Pausa longa
+            </button>
+          </section>
+
+          <section class="settings-grid">
+            <div class="time-card">
+              <p>Foco</p>
+              <div>
+                <button
+                  class="time-button"
+                  data-action="decrease"
+                  data-type="focus"
+                >
+                  −
+                </button>
+                <strong class="focus-value">25</strong>
+                <button
+                  class="time-button"
+                  data-action="increase"
+                  data-type="focus"
+                >
+                  +
+                </button>
+              </div>
+              <span>minutos</span>
+            </div>
+
+            <div class="time-card">
+              <p>Pausa curta</p>
+              <div>
+                <button
+                  class="time-button"
+                  data-action="decrease"
+                  data-type="shortBreak"
+                >
+                  −
+                </button>
+                <strong class="short-value">5</strong>
+                <button
+                  class="time-button"
+                  data-action="increase"
+                  data-type="shortBreak"
+                >
+                  +
+                </button>
+              </div>
+              <span>minutos</span>
+            </div>
+
+            <div class="time-card">
+              <p>Pausa longa</p>
+              <div>
+                <button
+                  class="time-button"
+                  data-action="decrease"
+                  data-type="longBreak"
+                >
+                  −
+                </button>
+                <strong class="long-value">15</strong>
+                <button
+                  class="time-button"
+                  data-action="increase"
+                  data-type="longBreak"
+                >
+                  +
+                </button>
+              </div>
+              <span>minutos</span>
+            </div>
+          </section>
+
+          <section class="timer-area">
+            <div class="timer-circle">
+              <svg viewBox="0 0 260 260">
+                <circle class="circle-bg" cx="130" cy="130" r="115"></circle>
+                <circle
+                  class="circle-progress"
+                  cx="130"
+                  cy="130"
+                  r="115"
+                ></circle>
+              </svg>
+
+              <div class="timer-info">
+                <span class="mode-icon">🎯</span>
+                <h2>
+                  <span class="minutes">25</span>:<span class="seconds"
+                    >00</span
+                  >
+                </h2>
+                <p class="current-mode">Foco</p>
+                <span class="status-text">Iniciar para começar</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="controls">
+            <button class="control-button start-button active-control">
+              ▶ Iniciar
+            </button>
+            <button class="control-button pause-button">⏸ Pausar</button>
+            <button class="control-button reset-button">↻ Resetar</button>
+          </section>
+
+          <section class="stats-grid">
+            <div class="stat-card">
+              <span>🏆</span>
+              <div>
+                <strong class="sessions-count">0</strong>
+                <p>Sessões concluídas</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <span>🔥</span>
+              <div>
+                <strong class="sequence-count">0</strong>
+                <p>Sessões em sequência</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <span>⏳</span>
+              <div>
+                <strong class="total-minutes">0</strong>
+                <p>Tempo total em minutos</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="dashboard-grid">
+            <div class="panel">
+              <h3>Sequência</h3>
+
+              <div class="week-row">
+                <span>✓</span>
+                <span>✓</span>
+                <span>✓</span>
+                <span class="today-day">Hoje</span>
+                <span>—</span>
+                <span>—</span>
+                <span>—</span>
+              </div>
+
+              <strong class="best-sequence">0 sessões</strong>
+              <p>Melhor sequência de sessões</p>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Conquistas</h3>
+                <button class="small-link" data-page-link="stats">
+                  Ver todas
+                </button>
+              </div>
+
+              <div class="achievement-list preview-achievements"></div>
+
+              <div class="next-achievement">
+                <p>
+                  Próxima conquista
+                  <strong class="next-achievement-text">0/1</strong>
+                </p>
+                <div><span class="achievement-progress"></span></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Foco do dia</h3>
+
+              <div class="daily-focus-circle">
+                <strong class="daily-percent">0%</strong>
+              </div>
+
+              <p>
+                Meta diária: <span class="daily-goal-text">60</span> minutos
+              </p>
+              <p>
+                Você estudou <span class="today-minutes">0</span> minutos hoje.
+              </p>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="stats-page">
+          <div class="page-title">
+            <h2>Estatísticas</h2>
+            <p>Acompanhe sua evolução nos estudos.</p>
+          </div>
+
+          <section class="stats-grid large">
+            <div class="stat-card">
+              <span>🏆</span>
+              <div>
+                <strong class="sessions-count-copy">0</strong>
+                <p>Sessões concluídas</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <span>🔥</span>
+              <div>
+                <strong class="sequence-count-copy">0</strong>
+                <p>Sessões em sequência</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <span>⏳</span>
+              <div>
+                <strong class="total-minutes-copy">0</strong>
+                <p>Tempo total em minutos</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3>Todas as conquistas</h3>
+            <div class="achievement-list full-achievements"></div>
+          </section>
+        </section>
+
+        <section class="page" id="history-page">
+          <div class="page-title">
+            <h2>Histórico</h2>
+            <p>Veja as últimas sessões concluídas.</p>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h3>Sessões recentes</h3>
+              <button class="clear-history-button">Limpar histórico</button>
+            </div>
+
+            <div class="history-list">
+              <p class="empty-message">Nenhuma sessão concluída ainda.</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="settings-page">
+          <div class="page-title">
+            <h2>Configurações</h2>
+            <p>Personalize o funcionamento do FocusTimer.</p>
+          </div>
+
+          <section class="settings-page-grid">
+            <div class="panel">
+              <h3>Meta diária</h3>
+
+              <label class="setting-label">
+                Minutos por dia
+                <input
+                  class="daily-goal-input"
+                  type="number"
+                  min="1"
+                  value="60"
+                />
+              </label>
+            </div>
+
+            <div class="panel">
+              <h3>Preferências</h3>
+
+              <label class="switch-row">
+                <span>Auto iniciar pausa após foco</span>
+                <input class="auto-break-input" type="checkbox" />
+              </label>
+
+              <label class="switch-row">
+                <span>Auto iniciar foco após pausa</span>
+                <input class="auto-focus-input" type="checkbox" />
+              </label>
+            </div>
+
+            <div class="panel">
+              <h3>Dados</h3>
+              <button class="danger-button">Resetar todos os dados</button>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
